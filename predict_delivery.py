@@ -28,7 +28,7 @@ class DeliveryAnalyzer:
         Fa l'inferenza su un singolo blocco di 10 secondi.
         features_dict: dizionario con le chiavi (acc_x_mean, temp_current, ecc.)
         """
-        # Convertiamo il dizionario in DataFrame (formato atteso dal modello)
+        # Conversione  del dizionario in DataFrame (formato atteso dal modello)
         df = pd.DataFrame([features_dict])
         
         # Predizione (restituisce numero 0-4)
@@ -51,12 +51,6 @@ class DeliveryAnalyzer:
             counts[pred] += 1
             damage_score += WEIGHTS[pred]
 
-        # Normalizziamo il punteggio sulla durata del viaggio?
-        # Opzione A: Punteggio Assoluto (Meglio per rilevare singoli urti forti)
-        # Opzione B: Punteggio Medio (Meglio per vibrazioni continue)
-        
-        # Usiamo un approccio Ibrido:
-        # Se c'è anche solo UN Very Negative -> Score esplode
         
         print("\n--- REPORT CONSEGNA ---")
         print(f"Durata Analizzata: {total_samples * 10} secondi")
@@ -67,7 +61,7 @@ class DeliveryAnalyzer:
         print(f"Punteggio Danno Totale: {damage_score}")
 
         # --- LOGICA DELLE SOGLIE ---
-        # Definiamo le soglie per il giudizio finale
+     
         
         # Se il punteggio danno supera 100 (es. 1 Very Neg, o 4 Neg), è andata male.
         if damage_score >= 100:
@@ -85,22 +79,22 @@ class DeliveryAnalyzer:
         else:
             return "VERY_POSITIVE"  # Trasporto perfetto
 
-# --- ESEMPIO DI UTILIZZO ---
+# ---UTILIZZO ---
 if __name__ == "__main__":
-    # 1. Carichiamo un po' di dati dal dataset per simulare una consegna
+
     df = pd.read_csv("dataset_test.csv")
     
     analyzer = DeliveryAnalyzer()
     
-    # SIMULAZIONE 1: Consegna Perfetta
+    # SIMULAZIONE Consegna Perfetta
     print("\n>>> SIMULAZIONE 1: Viaggio tranquillo")
-    # Prendiamo 10 campioni a caso che sono VERY_POSITIVE
+
     samples_ok = df[df['label'] == 'VERY_POSITIVE'].sample(10).drop('label', axis=1).to_dict('records')
     preds_ok = [analyzer.predict_chunk(s) for s in samples_ok]
     result = analyzer.calculate_final_verdict(preds_ok)
     print(f"GIUDIZIO FINALE: {result}")
 
-    # SIMULAZIONE 2: Consegna con Incidente
+    # SIMULAZIONE Consegna con Incidente
     print("\n>>> SIMULAZIONE 2: Caduta del pacco")
     # 9 campioni OK + 1 VERY_NEGATIVE
     samples_mix = df[df['label'] == 'VERY_POSITIVE'].sample(9).drop('label', axis=1).to_dict('records')

@@ -34,7 +34,7 @@ def cleanup_raw_data(order_dir):
         # Identifica le cartelle di acquisizione 
         if item.is_dir() and item.name[0].isdigit(): 
             try:
-                # Usa SUDO per forzare la rimozione (i file sono di root)
+                # SUDO per forzare la rimozione (i file sono di root)
                 subprocess.run(["sudo", "rm", "-rf", str(item)], check=True)
                 count += 1
             except subprocess.CalledProcessError as e:
@@ -51,7 +51,7 @@ def run_cycle(order_id, finalize_mode=False):
     if finalize_mode:
         print(f"\nINALIZZAZIONE ORDINE: {order_id}")
         
-        # Chiama lo script di finalizzazione e genera JSON report
+
         if not VENV_PYTHON.exists():
             print(f"[ERR] Venv python non trovato: {VENV_PYTHON}")
             sys.exit(1)
