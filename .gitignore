@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Log e file temporanei ---
+*.log
+*.tmp
+
+*.csv
+*.pkl
+
+.env/
+orders_data/
+test_scenarios/
