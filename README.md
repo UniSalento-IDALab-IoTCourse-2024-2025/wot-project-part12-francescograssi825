@@ -1,4 +1,4 @@
-# FastGo Inference Engine
+# FastGo Inference 
 
 Questo modulo gestisce l'analisi dei dati sensoriali per il monitoraggio delle consegne. Il sistema orchestra l'acquisizione dei dati dai sensori (tramite eseguibile C++), estrae le feature, esegue l'inferenza tramite un modello Machine Learning e genera un report finale sulla qualità del trasporto.
 
